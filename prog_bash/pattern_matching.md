@@ -5,7 +5,7 @@ draft: false
 date = "2026-11-06"
 ---
 
-## Pattern Matching
+# Bash Pattern Matching
 
 字串匹配:  
 |Syntax                 |Example: var="images/photo.jpg"    |Description    |
