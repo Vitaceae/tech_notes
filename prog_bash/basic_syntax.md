@@ -250,3 +250,19 @@ world
 $ grep "world" <<< ${foo}
 world
 ```
+
+----
+## declare
+
+等價 `typeset`(deprecated)。用於宣告變數、設定變數屬性和型態、檢視變數與函式。  
+使用 `-` 啟用屬性，使用 `+` 取消屬性。
+
++ i: 整數。賦值時可算術運算: `declare -i sum=1+2*3`。
++ r: 唯讀。無法 unset，類似 `readonly`。
++ x: 匯出環境變數。等同 `export`。
++ a: 以數字索引存取的索引陣列。`declare -a arr=(a b c)`。
++ A: 以鍵值存取的關聯陣列。`declare -A dict=([key]="val")`。
++ l/u: 轉換大小寫。賦值時轉為小寫(l)或大寫(u)。
++ g: 全域作用域。在函式內部操作全域變數。
++ p: 顯示屬性與值。`declare -p PATH`。
++ f/F: 函式。f 顯示已定義的函式名與內容；F 只顯示函式名。
