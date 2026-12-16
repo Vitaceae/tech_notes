@@ -2,16 +2,32 @@
 # strict mode: immediately stops execution and reports the error when an error occurs
 set -euo pipefail
 
-# --- Configuration ---
+cur_src="${BASH_SOURCE[0]:-$0}"
+cur_dir="$(cd "$(dirname "$cur_src")" && pwd)"
 readonly WAIT_SECS=30
 readonly WORK_DIR="/var/run/reboot-test"
 readonly LOG_FILE="/var/log/reboot-test.log"
 readonly STATE_FILE="${WORK_DIR}/state.json"
 readonly SVC_NAME="reboot_test_with_systemd"
+readonly TEST_ITEMS=(
+    "${cur_dir}/test_systemd_service.sh"
+    "${cur_dir}/test_systemd_service.sh"
+)
 
 log() {
     echo "[$(date +'%F %T')] $*" | tee -a "$LOG_FILE";
 }
+
+log "importing functions..."
+
+for f in "${TEST_ITEMS[@]}"; do
+    if [[ -r "$f" ]]; then
+        source "$f"
+        log "sourced $f"
+    else
+        log "file not found: $f"
+    fi
+done
 
 cleanup() {
     log "Test completed. Cleaning up..."
